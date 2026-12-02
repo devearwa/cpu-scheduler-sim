@@ -4,35 +4,35 @@
 
 function runFCFS(processes) {
 
-    // ننسخ العمليات عشان ما نغير القائمة الأصلية
+    // Copy the processes so the original list is not changed
     const sortedProcesses = [];
 
     for (const process of processes) {
         sortedProcesses.push(process);
     }
 
-    // نرتب العمليات حسب Arrival Time
+    // Sort the processes by Arrival Time
     sortedProcesses.sort(function (a, b) {
         return a.at - b.at;
     });
 
-    // نجهز الوقت والجداول
+    // Prepare the current time and the result lists
     let currentTime = 0;
 
     const results = [];
     const timeline = [];
 
-    // ننفذ العمليات بالترتيب
+    // Run the processes in order
     for (const process of sortedProcesses) {
 
-        // نحدد وقت بداية العملية
+        // Find the start time of the process
         let startTime = currentTime;
 
         if (process.at > currentTime) {
             startTime = process.at;
         }
 
-        // نسجل الـ IDLE إذا فيه انتظار
+        // Record IDLE if the CPU is waiting
         if (startTime > currentTime) {
             timeline.push({
                 pid: "IDLE",
@@ -41,12 +41,12 @@ function runFCFS(processes) {
             });
         }
 
-        // نحسب أوقات العملية
+        // Calculate the process times
         const completionTime = startTime + process.bt;
         const turnaroundTime = completionTime - process.at;
         const waitingTime = turnaroundTime - process.bt;
 
-        // نحفظ نتائج العملية
+        // Save the process results
         results.push({
             pid: process.pid,
             at: process.at,
@@ -57,18 +57,18 @@ function runFCFS(processes) {
             wt: waitingTime
         });
 
-        // نسجل فترة تشغيل العملية
+        // Record the running period of the process
         timeline.push({
             pid: process.pid,
             start: startTime,
             end: completionTime
         });
 
-        // نحدث الوقت بعد انتهاء العملية
+        // Update the time after the process finishes
         currentTime = completionTime;
     }
 
-    // نجمع القيم عشان نحسب المتوسطات
+    // Add up the values to calculate the averages
     let totalCT = 0;
     let totalTAT = 0;
     let totalWT = 0;
@@ -79,7 +79,7 @@ function runFCFS(processes) {
         totalWT = totalWT + result.wt;
     }
 
-    // نحسب المتوسط مرة وحدة بعد انتهاء اللوب
+    // Calculate the averages once after the loop ends
     let averageCT = 0;
     let averageTAT = 0;
     let averageWT = 0;
@@ -96,7 +96,7 @@ function runFCFS(processes) {
         wt: averageWT
     };
 
-    // نربط FCFS بخطوات السيميوليتر
+    // Connect FCFS to the simulation steps
     const simulationSteps = createSimulationSteps(
         processes,
         timeline,
@@ -104,7 +104,7 @@ function runFCFS(processes) {
         "FCFS"
     );
 
-    // نرجع البيانات لباقي أجزاء المشروع
+    // Return the data to the other parts of the project
     return {
         timeline: timeline,
         simulationSteps: simulationSteps,
@@ -118,7 +118,7 @@ function runFCFS(processes) {
 
 function runPriority(processes) {
 
-    // ننسخ العمليات عشان نقدر نحذف منها بعد التنفيذ
+    // Copy the processes so we can remove them after they run
     const remainingProcesses = [];
 
     for (const process of processes) {
@@ -130,10 +130,10 @@ function runPriority(processes) {
     const results = [];
     const timeline = [];
 
-    // نستمر لين تنتهي جميع العمليات
+    // Continue until all processes are finished
     while (remainingProcesses.length > 0) {
 
-        // نجهز قائمة العمليات اللي وصلت
+        // Build the list of processes that have arrived
         const availableProcesses = [];
 
         for (const process of remainingProcesses) {
@@ -142,10 +142,10 @@ function runPriority(processes) {
             }
         }
 
-        // نسجل الـ IDLE إذا ما فيه عملية جاهزة
+        // Record IDLE if no process is ready
         if (availableProcesses.length === 0) {
 
-            // نبحث عن أقرب وقت وصول
+            // Find the nearest arrival time
             let nextArrival = remainingProcesses[0].at;
 
             for (const process of remainingProcesses) {
@@ -165,8 +165,8 @@ function runPriority(processes) {
 
         else {
 
-            // نختار العملية ذات الأولوية الأعلى
-            // الرقم الأصغر يعني Priority أعلى
+            // Choose the process with the highest priority
+            // A smaller number means a higher priority
             let selectedProcess = availableProcesses[0];
 
             for (const process of availableProcesses) {
@@ -175,7 +175,7 @@ function runPriority(processes) {
                     selectedProcess = process;
                 }
 
-                // إذا تساوت الأولوية نختار الأسبق وصولًا
+                // If priorities are equal, choose the earliest arrival
                 else if (process.priority === selectedProcess.priority) {
 
                     if (process.at < selectedProcess.at) {
@@ -184,13 +184,13 @@ function runPriority(processes) {
                 }
             }
 
-            // نحسب أوقات العملية
+            // Calculate the process times
             const startTime = currentTime;
             const completionTime = startTime + selectedProcess.bt;
             const turnaroundTime = completionTime - selectedProcess.at;
             const waitingTime = turnaroundTime - selectedProcess.bt;
 
-            // نحفظ نتائج العملية
+            // Save the process results
             results.push({
                 pid: selectedProcess.pid,
                 at: selectedProcess.at,
@@ -202,17 +202,17 @@ function runPriority(processes) {
                 wt: waitingTime
             });
 
-            // نسجل فترة تشغيل العملية
+            // Record the running period of the process
             timeline.push({
                 pid: selectedProcess.pid,
                 start: startTime,
                 end: completionTime
             });
 
-            // نحدث الوقت بعد انتهاء العملية
+            // Update the time after the process finishes
             currentTime = completionTime;
 
-            // نحذف العملية بعد ما خلص تنفيذها
+            // Remove the process after it finishes
             let completedIndex = -1;
 
             for (let i = 0; i < remainingProcesses.length; i++) {
@@ -229,7 +229,7 @@ function runPriority(processes) {
         }
     }
 
-    // نجمع القيم عشان نحسب المتوسطات
+    // Add up the values to calculate the averages
     let totalCT = 0;
     let totalTAT = 0;
     let totalWT = 0;
@@ -240,7 +240,7 @@ function runPriority(processes) {
         totalWT = totalWT + result.wt;
     }
 
-    // نحسب المتوسط مرة وحدة بعد انتهاء اللوب
+    // Calculate the averages once after the loop ends
     let averageCT = 0;
     let averageTAT = 0;
     let averageWT = 0;
@@ -257,7 +257,7 @@ function runPriority(processes) {
         wt: averageWT
     };
 
-    // نربط Priority بخطوات السيميوليتر
+    // Connect Priority to the simulation steps
     const simulationSteps = createSimulationSteps(
         processes,
         timeline,
@@ -265,7 +265,7 @@ function runPriority(processes) {
         "Priority"
     );
 
-    // نرجع البيانات لباقي أجزاء المشروع
+    // Return the data to the other parts of the project
     return {
         timeline: timeline,
         simulationSteps: simulationSteps,
@@ -279,26 +279,26 @@ function runPriority(processes) {
 
 function createSimulationSteps(processes, timeline, results, algorithm) {
 
-    // نجهز قائمة الخطوات والوقت المتبقي
+    // Prepare the steps list and the remaining times
     const simulationSteps = [];
     const remaining = {};
 
-    // نعطي كل عملية وقتها الأصلي كبداية
+    // Give each process its burst time as the starting value
     for (const process of processes) {
         remaining[process.pid] = process.bt;
     }
 
-    // نحدد آخر وقت في المحاكاة
+    // Find the last time in the simulation
     let totalTime = 0;
 
     if (timeline.length > 0) {
         totalTime = timeline[timeline.length - 1].end;
     }
 
-    // نسجل حالة المعالج عند كل وحدة زمنية
+    // Record the CPU state at every time unit
     for (let time = 0; time <= totalTime; time++) {
 
-        // نبحث عن الفترة اللي يقع فيها الوقت الحالي
+        // Find the period that contains the current time
         let currentInterval = null;
 
         for (const interval of timeline) {
@@ -309,14 +309,14 @@ function createSimulationSteps(processes, timeline, results, algorithm) {
             }
         }
 
-        // نحدد العملية الحالية أو IDLE
+        // Find the current process or IDLE
         let running = "IDLE";
 
         if (currentInterval !== null) {
             running = currentInterval.pid;
         }
 
-        // نحدد العمليات اللي انتهت
+        // Find the processes that have finished
         const completed = [];
 
         for (const result of results) {
@@ -326,14 +326,14 @@ function createSimulationSteps(processes, timeline, results, algorithm) {
             }
         }
 
-        // نحدد العمليات اللي وصلت وتنتظر التنفيذ
+        // Find the processes that have arrived and are waiting
         const readyProcesses = [];
 
         for (const process of processes) {
 
             let isCompleted = false;
 
-            // نتحقق هل العملية انتهت
+            // Check whether the process has finished
             for (const pid of completed) {
 
                 if (pid === process.pid) {
@@ -341,7 +341,7 @@ function createSimulationSteps(processes, timeline, results, algorithm) {
                 }
             }
 
-            // نضيف العملية للـ Ready Queue إذا كانت تنتظر
+            // Add the process to the Ready Queue if it is waiting
             if (
                 process.at <= time &&
                 isCompleted === false &&
@@ -351,7 +351,7 @@ function createSimulationSteps(processes, timeline, results, algorithm) {
             }
         }
 
-        // نرتب الـ Ready Queue حسب الخوارزمية
+        // Sort the Ready Queue according to the algorithm
         if (algorithm === "FCFS") {
 
             readyProcesses.sort(function (a, b) {
@@ -371,28 +371,28 @@ function createSimulationSteps(processes, timeline, results, algorithm) {
             });
         }
 
-        // نجهز أسماء العمليات الموجودة في Ready Queue
+        // Prepare the process names in the Ready Queue
         const readyQueue = [];
 
         for (const process of readyProcesses) {
             readyQueue.push(process.pid);
         }
 
-        // ننسخ الوقت المتبقي عشان نحفظ حالة هذه الخطوة
+        // Copy the remaining times to save the state of this step
         const remainingCopy = {};
 
         for (const pid in remaining) {
             remainingCopy[pid] = remaining[pid];
         }
 
-        // ننسخ قائمة العمليات المكتملة
+        // Copy the list of completed processes
         const completedCopy = [];
 
         for (const pid of completed) {
             completedCopy.push(pid);
         }
 
-        // نحفظ حالة المحاكاة في الوقت الحالي
+        // Save the simulation state at the current time
         simulationSteps.push({
             time: time,
             running: running,
@@ -401,12 +401,12 @@ function createSimulationSteps(processes, timeline, results, algorithm) {
             completed: completedCopy
         });
 
-        // ننقص الوقت المتبقي للعملية اللي تنفذ
+        // Decrease the remaining time of the running process
         if (running !== "IDLE") {
             remaining[running] = remaining[running] - 1;
         }
     }
 
-    // نرجع جميع خطوات المحاكاة
+    // Return all the simulation steps
     return simulationSteps;
 }

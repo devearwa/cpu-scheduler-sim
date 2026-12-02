@@ -44,6 +44,12 @@ function runSimulation() {
         simulationResult.averages
     );
 
+    // Enable the step buttons after running
+    document.getElementById("back-btn").disabled = false;
+    document.getElementById("next-btn").disabled = false;
+    document.getElementById("auto-btn").disabled = false;
+    document.getElementById("reset-btn").disabled = false;
+
     // Display the first simulation step
     displayCurrentStep(simulationSteps[currentStepIndex]);
 }
@@ -68,6 +74,18 @@ function previousStep() {
     }
 }
 
+// Jump to a specific step (used when a Gantt cell is clicked)
+function goToStep(index) {
+
+    stopAutoPlay();
+
+    if (index >= 0 && index < simulationSteps.length) {
+        currentStepIndex = index;
+
+        displayCurrentStep(simulationSteps[currentStepIndex]);
+    }
+}
+
 // Start automatic simulation
 function startAutoPlay() {
 
@@ -83,7 +101,7 @@ function startAutoPlay() {
             stopAutoPlay();
         }
 
-    }, 1000);
+    }, Number(document.getElementById("speed-select").value));
 }
 
 // Stop automatic simulation

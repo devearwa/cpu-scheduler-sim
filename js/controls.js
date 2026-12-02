@@ -14,31 +14,29 @@ function createControlButtons() {
 
     // Create the control buttons
     controlsSection.innerHTML = `
-        <h2>Simulation Controls</h2>
-
         <div class="controls-container">
 
-            <button type="button" id="run-btn">
-                Run Simulation
-            </button>
+            <button type="button" id="run-btn" class="run-btn">Run Simulation</button>
 
-            <button type="button" id="back-btn">
-                Back
-            </button>
+            <div class="step-buttons">
+                <button type="button" id="back-btn" disabled>&#9664; Back</button>
+                <button type="button" id="next-btn" disabled>Next &#9654;</button>
+                <button type="button" id="auto-btn" disabled>Auto Play</button>
+                <button type="button" id="reset-btn" disabled>Reset</button>
+            </div>
 
-            <button type="button" id="next-btn">
-                Next
-            </button>
-
-            <button type="button" id="auto-btn">
-                Auto Play
-            </button>
-
-            <button type="button" id="reset-btn">
-                Reset
-            </button>
+            <div class="speed-box">
+                <label for="speed-select">Speed:</label>
+                <select id="speed-select">
+                    <option value="1500">Slow</option>
+                    <option value="1000" selected>Normal</option>
+                    <option value="400">Fast</option>
+                </select>
+            </div>
 
         </div>
+
+        <p id="step-info">Fill the table above, then press Run Simulation.</p>
     `;
 }
 

@@ -2,23 +2,32 @@
 
 function displayResults(results, averages) {
 
-    // نجيب مكان النتائج من الصفحة
+    // Get the results section from the page
     let section = document.getElementById("results-section");
 
-    // لو ما فيه نتائج نكتب رسالة ونوقف
+    // If there are no results, show a message and stop
     if (results.length === 0) {
         section.innerHTML = "<h2>Results</h2><p>No results yet.</p>";
         return;
     }
 
-    // نشوف هل الخوارزمية Priority (عشان نعرض عمود الأولوية)
+    // Check if the algorithm is Priority (to show the Priority column)
     let hasPriority = false;
     if (results[0].priority !== undefined) {
         hasPriority = true;
     }
 
-    // نبدأ نكتب الجدول: العنوان ورأس الجدول
+    // Write the title and the average cards
     let html = "<h2>Results</h2>";
+
+    html += "<div class='summary'>";
+    html += "<div class='summary-card'><span>Avg Completion Time</span><strong>" + averages.ct.toFixed(2) + "</strong></div>";
+    html += "<div class='summary-card'><span>Avg Turnaround Time</span><strong>" + averages.tat.toFixed(2) + "</strong></div>";
+    html += "<div class='summary-card'><span>Avg Waiting Time</span><strong>" + averages.wt.toFixed(2) + "</strong></div>";
+    html += "</div>";
+
+    // Write the table
+    html += "<div class='table-wrap'>";
     html += "<table>";
     html += "<tr><th>PID</th><th>AT</th><th>BT</th>";
 
@@ -28,7 +37,7 @@ function displayResults(results, averages) {
 
     html += "<th>Start</th><th>CT</th><th>TAT</th><th>WT</th></tr>";
 
-    // نكتب صف لكل عملية
+    // Write one row for each process
     for (let i = 0; i < results.length; i++) {
         let r = results[i];
 
@@ -48,13 +57,13 @@ function displayResults(results, averages) {
         html += "</tr>";
     }
 
-    // نكتب صف المتوسطات 
+    // Write the average row
     let span = 4;
     if (hasPriority) {
         span = 5;
     }
 
-    html += "<tr>";
+    html += "<tr class='avg-row'>";
     html += "<td colspan='" + span + "'>Average</td>";
     html += "<td>" + averages.ct.toFixed(2) + "</td>";
     html += "<td>" + averages.tat.toFixed(2) + "</td>";
@@ -62,7 +71,8 @@ function displayResults(results, averages) {
     html += "</tr>";
 
     html += "</table>";
+    html += "</div>";
 
-    // نعرض الجدول في الصفحة
+    // Show the table on the page
     section.innerHTML = html;
 }

@@ -9,21 +9,29 @@ function renderInputForm() {
     section.innerHTML = `
         <h2>Process Input</h2>
 
-        <label>Algorithm:</label>
-        <select id="algorithm-select">
-            <option value="FCFS">FCFS</option>
-            <option value="Priority">Priority</option>
-        </select>
+        <div class="form-row">
+            <div class="form-field">
+                <label>Algorithm</label>
+                <select id="algorithm-select">
+                    <option value="FCFS">FCFS</option>
+                    <option value="Priority">Priority (Non-Preemptive)</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Number of Processes</label>
+                <input type="number" id="process-count" min="1" value="3">
+            </div>
+        </div>
 
         <p id="priority-note"></p>
 
-        <label>Number of Processes:</label>
-        <input type="number" id="process-count" min="1" value="3">
-
-        <table>
-            <thead id="processes-head"></thead>
-            <tbody id="processes-tbody"></tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead id="processes-head"></thead>
+                <tbody id="processes-tbody"></tbody>
+            </table>
+        </div>
     `;
 
     document.getElementById("algorithm-select")

@@ -1,87 +1,86 @@
-// رسم مخطط Gantt: displayGanttChart(timeline) و updateGantt(time)
+// Gantt chart: one cell per time unit, filled step by step
 
-// ألوان العمليات (كل عملية تاخذ لون ثابت)
+// Colors for the processes (each process keeps its own color)
 const ganttColors = ["#4f7cac", "#6aa84f", "#c27ba0", "#e69138", "#8e7cc3", "#45818e", "#cc4125", "#bf9000"];
 
-// نحفظ الـ timeline عشان نستخدمه في updateGantt
-let ganttTimeline = [];
+// pid running at each time unit (index = time) and the color of each pid
+let ganttUnits = [];
+let ganttColorOf = {};
 
-// نرسم المخطط كامل مرة وحدة بعد الضغط على Run
+// Build the empty chart after pressing Run
 function displayGanttChart(timeline) {
-
-    ganttTimeline = timeline;
 
     const section = document.getElementById("gantt-section");
 
-    // نعطي كل عملية لون
-    const colors = {};
+    // Give each process a color
+    ganttColorOf = {};
     let colorIndex = 0;
 
     for (const block of timeline) {
-        if (block.pid !== "IDLE" && colors[block.pid] === undefined) {
-            colors[block.pid] = ganttColors[colorIndex % ganttColors.length];
+        if (block.pid !== "IDLE" && ganttColorOf[block.pid] === undefined) {
+            ganttColorOf[block.pid] = ganttColors[colorIndex % ganttColors.length];
             colorIndex++;
         }
     }
 
+    // Turn the timeline into one entry per time unit
+    ganttUnits = [];
+
+    for (const block of timeline) {
+        for (let t = block.start; t < block.end; t++) {
+            ganttUnits.push(block.pid);
+        }
+    }
+
     let html = "<h2>Gantt Chart</h2>";
-    html += "<div class='gantt-chart'>";
+    html += "<p class='hint'>The chart fills as you move through the steps. Click any cell to jump to that time.</p>";
+    html += "<div class='gantt-chart' id='gantt-chart'>";
 
-    // نرسم مربع لكل فترة في الـ timeline
-    for (let i = 0; i < timeline.length; i++) {
-        const block = timeline[i];
-        const duration = block.end - block.start;
-
-        // عرض المربع يتناسب مع مدة التنفيذ
-        html += "<div class='gantt-block' style='flex:" + duration + "'>";
-
-        if (block.pid === "IDLE") {
-            html += "<div class='gantt-box gantt-idle' id='gantt-box-" + i + "'>IDLE</div>";
-        }
-        else {
-            html += "<div class='gantt-box' id='gantt-box-" + i + "' style='background:" + colors[block.pid] + "'>" + block.pid + "</div>";
-        }
-
-        // وقت البداية تحت المربع
-        html += "<span class='gantt-time'>" + block.start + "</span>";
-
-        // وقت النهاية يظهر مع آخر مربع فقط
-        if (i === timeline.length - 1) {
-            html += "<span class='gantt-time gantt-end'>" + block.end + "</span>";
-        }
-
+    // One cell for each time unit with its start time below it
+    for (let t = 0; t < ganttUnits.length; t++) {
+        html += "<div class='gantt-cell' id='gantt-cell-" + t + "' onclick='goToStep(" + t + ")'>";
+        html += "<div class='gantt-box'></div>";
+        html += "<span class='gantt-time'>" + t + "</span>";
         html += "</div>";
     }
 
+    // Final time at the end of the chart
+    html += "<div class='gantt-cell gantt-final'><span class='gantt-time'>" + ganttUnits.length + "</span></div>";
     html += "</div>";
+
     section.innerHTML = html;
 
-    // نلون المربعات حسب الوقت الحالي (بداية المحاكاة = 0)
+    // Start at time 0
     updateGantt(0);
 }
 
-// نحدث المخطط مع كل خطوة: المنتهي / الحالي / اللي لسا ما بدأ
+// Update the chart for the current time: finished / running now / not yet
 function updateGantt(time) {
 
-    let i = 0;
+    for (let t = 0; t < ganttUnits.length; t++) {
 
-    while (document.getElementById("gantt-box-" + i) !== null) {
+        const cell = document.getElementById("gantt-cell-" + t);
+        const box = cell.firstChild;
+        const pid = ganttUnits[t];
 
-        const box = document.getElementById("gantt-box-" + i);
-        const block = ganttTimeline[i];
+        cell.classList.remove("gantt-done", "gantt-current", "gantt-future");
 
-        box.classList.remove("gantt-done", "gantt-current", "gantt-future");
-
-        if (block.end <= time) {
-            box.classList.add("gantt-done");
-        }
-        else if (block.start <= time) {
-            box.classList.add("gantt-current");
+        if (t > time) {
+            // Not executed yet: empty cell
+            cell.classList.add("gantt-future");
+            box.textContent = "";
+            box.style.background = "";
         }
         else {
-            box.classList.add("gantt-future");
+            // Executed (or running now): show the process name and color
+            cell.classList.add(t === time ? "gantt-current" : "gantt-done");
+            box.textContent = pid;
+            box.style.background = (pid === "IDLE") ? "#9aa5b1" : ganttColorOf[pid];
         }
-
-        i++;
     }
+
+    // Keep the current cell in view (the last cell when the simulation ends)
+    const visible = Math.min(time, ganttUnits.length - 1);
+    document.getElementById("gantt-cell-" + visible)
+        .scrollIntoView({ inline: "center", block: "nearest" });
 }
