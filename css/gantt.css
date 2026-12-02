@@ -1,1 +1,43 @@
-/*  Gantt chart styling */
+/* Gantt chart styling */
+.gantt-chart {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 28px;
+}
+
+.gantt-block {
+    position: relative;
+    min-width: 50px;
+}
+
+.gantt-box {
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    font-weight: 600;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    box-sizing: border-box;
+}
+
+.gantt-idle {
+    background: #9aa5b1;
+}
+
+/* حالة المربع حسب الخطوة الحالية */
+.gantt-done { opacity: 1; }
+.gantt-current { opacity: 1; outline: 3px solid var(--accent2); outline-offset: -3px; }
+.gantt-future { opacity: 0.25; }
+
+.gantt-time {
+    position: absolute;
+    left: 0;
+    top: 54px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.gantt-end {
+    left: auto;
+    right: 0;
+}

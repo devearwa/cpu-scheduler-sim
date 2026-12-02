@@ -1,1 +1,113 @@
 /* General styling and theme */
+:root {
+     --bg: #dce8ea;       /*لون الخلفية */
+     --card: #ffffff;          
+     --text: #1b2a4a;     
+     --muted: #5a6b80;
+     --border: #c3d4d8;
+     --accent: #1e3a6e;   
+     --accent2: #f0a04b;  
+
+
+}
+body { 
+    margin: 0;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+h1, h2 {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+h1 {
+    color: var(--accent)
+}
+
+section {
+    background: var(--card);
+    border: 1px solid var(--card);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+button {
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 22px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(30, 58, 110, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+button:hover {
+    background: var(--accent2);
+    color: var(--text);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(30, 58, 110, 0.25);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(30, 58, 110, 0.3);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+} 
+table { 
+width: 100%;
+border-collapse: collapse;
+
+}
+
+th, td { 
+padding: 8px 12px;
+border-bottom: 1px solid var(--border);
+text-align: center;
+}
+
+th { 
+color: var(--muted);
+font-size: 16px;
+}
+
+tbody tr:hover {
+background: rgba(240, 160, 75, 0.2);
+}
+
+tfoot td {
+font-weight: bold;
+color: var(--accent);
+border-bottom: none;
+}
+
+input, select {
+  font: inherit;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:hover, select:hover {
+  border-color: var(--muted);
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
