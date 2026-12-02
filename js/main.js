@@ -11,9 +11,17 @@ let autoPlayTimer;
 // Run the selected scheduling algorithm
 function runSimulation() {
 
+    // Stop any previous auto-play
+    stopAutoPlay();
+
     // Get process data and algorithm from the input module
     let processes = getProcesses();
     let selectedAlgorithm = getSelectedAlgorithm();
+    const validation=validateProcesses(processes,selectedAlgorithm);
+    if (!validation.valid){
+        alert(validation.errors.join("\n"));
+        return;
+    }
 
     // Run the selected algorithm
     if (selectedAlgorithm === "FCFS") {
