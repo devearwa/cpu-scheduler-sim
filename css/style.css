@@ -38,11 +38,6 @@ h1, h2 {
     font-size: 30px;
 }
 
-.site-header p {
-    margin: 0;
-    color: #cfdaf0;
-}
-
 /* Centered content */
 main {
     max-width: 1000px;
@@ -281,13 +276,6 @@ input:focus, select:focus {
     display: none;
 }
 
-.speed-box {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: auto;
-}
-
 #step-info {
     margin-left: auto;
     color: var(--muted);
@@ -417,11 +405,7 @@ input:focus, select:focus {
         font-size: 22px;
     }
 
-    .site-header p {
-        font-size: 14px;
-    }
-
-    main {
+        main {
         padding: 12px 8px;
     }
 
@@ -451,11 +435,7 @@ input:focus, select:focus {
         width: 100%;
     }
 
-    .speed-box {
-        display: none;
-    }
-
-    .step-row button {
+        .step-row button {
         flex: 1;
         padding: 10px 2px;
         font-size: 13px;
