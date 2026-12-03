@@ -115,7 +115,7 @@ function startAutoPlay() {
             stopAutoPlay();
         }
 
-    }, Number(document.getElementById("speed-select").value));
+    }, 1000);
 }
 
 // Stop automatic simulation

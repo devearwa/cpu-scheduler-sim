@@ -24,15 +24,6 @@ function createControlButtons() {
                 <span>Step-by-Step Mode</span>
             </label>
 
-            <div class="speed-box">
-                <label for="speed-select">Auto speed:</label>
-                <select id="speed-select" disabled>
-                    <option value="1500">Slow</option>
-                    <option value="1000" selected>Normal</option>
-                    <option value="400">Fast</option>
-                </select>
-            </div>
-
         </div>
 
         <div class="controls-container step-row">
@@ -63,7 +54,6 @@ function updateControlButtons() {
 
     // Auto mode: Auto Play works, Back and Next are locked
     document.getElementById("auto-btn").disabled = !hasRun || stepMode;
-    document.getElementById("speed-select").disabled = stepMode;
 
     document.getElementById("reset-btn").disabled = !hasRun;
 }
