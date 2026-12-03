@@ -17,14 +17,17 @@ function displayResults(results, averages) {
         hasPriority = true;
     }
 
-    // Write the title and the average cards
-    let html = "<h2>Results</h2>";
+    // Average boxes at the top of the page
+    let summary = "<div class='summary'>";
+    summary += "<div class='summary-card'><span>Average Waiting Time</span><strong>" + averages.wt.toFixed(2) + " ms</strong></div>";
+    summary += "<div class='summary-card'><span>Average Turnaround Time</span><strong>" + averages.tat.toFixed(2) + " ms</strong></div>";
+    summary += "<div class='summary-card'><span>Average Completion Time</span><strong>" + averages.ct.toFixed(2) + " ms</strong></div>";
+    summary += "</div>";
 
-    html += "<div class='summary'>";
-    html += "<div class='summary-card'><span>Avg Completion Time</span><strong>" + averages.ct.toFixed(2) + "</strong></div>";
-    html += "<div class='summary-card'><span>Avg Turnaround Time</span><strong>" + averages.tat.toFixed(2) + "</strong></div>";
-    html += "<div class='summary-card'><span>Avg Waiting Time</span><strong>" + averages.wt.toFixed(2) + "</strong></div>";
-    html += "</div>";
+    document.getElementById("summary-section").innerHTML = summary;
+
+    // Details table below
+    let html = "<h2>Process Details</h2>";
 
     // Write the table
     html += "<div class='table-wrap'>";

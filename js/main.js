@@ -7,6 +7,7 @@ let simulationSteps = [];
 let currentStepIndex = 0;
 let simulationResult = {};
 let autoPlayTimer;
+let autoPlaying = false;
 
 // Run the selected scheduling algorithm
 function runSimulation() {
@@ -18,10 +19,15 @@ function runSimulation() {
     let processes = getProcesses();
     let selectedAlgorithm = getSelectedAlgorithm();
     const validation=validateProcesses(processes,selectedAlgorithm);
+    const errorBox = document.getElementById("error-msg");
+
     if (!validation.valid){
-        alert(validation.errors.join("\n"));
+        errorBox.innerHTML = validation.errors.join("<br>");
+        errorBox.hidden = false;
         return;
     }
+
+    errorBox.hidden = true;
 
     // Run the selected algorithm
     if (selectedAlgorithm === "FCFS") {
@@ -44,14 +50,13 @@ function runSimulation() {
         simulationResult.averages
     );
 
-    // Enable the step buttons after running
-    document.getElementById("back-btn").disabled = false;
-    document.getElementById("next-btn").disabled = false;
-    document.getElementById("auto-btn").disabled = false;
-    document.getElementById("reset-btn").disabled = false;
-
     // Display the first simulation step
     displayCurrentStep(simulationSteps[currentStepIndex]);
+
+    // In Auto mode the simulation starts playing by itself
+    if (!document.getElementById("step-mode").checked) {
+        startAutoPlay();
+    }
 }
 
 // Move to the next simulation step
@@ -92,6 +97,15 @@ function startAutoPlay() {
     // Stop any previous auto-play
     stopAutoPlay();
 
+    // If the simulation already ended, start again from the beginning
+    if (currentStepIndex >= simulationSteps.length - 1) {
+        currentStepIndex = 0;
+        displayCurrentStep(simulationSteps[currentStepIndex]);
+    }
+
+    autoPlaying = true;
+    document.getElementById("auto-btn").textContent = "Pause";
+
     autoPlayTimer = setInterval(function () {
 
         if (currentStepIndex < simulationSteps.length - 1) {
@@ -108,6 +122,19 @@ function startAutoPlay() {
 function stopAutoPlay() {
 
     clearInterval(autoPlayTimer);
+    autoPlaying = false;
+    document.getElementById("auto-btn").textContent = "Auto Play";
+}
+
+// Auto Play button: play or pause
+function toggleAutoPlay() {
+
+    if (autoPlaying) {
+        stopAutoPlay();
+    }
+    else {
+        startAutoPlay();
+    }
 }
 
 // Reset the simulation
@@ -129,7 +156,13 @@ document.getElementById("next-btn").addEventListener("click", nextStep);
 
 document.getElementById("back-btn").addEventListener("click", previousStep);
 
-document.getElementById("auto-btn").addEventListener("click", startAutoPlay);
+document.getElementById("auto-btn").addEventListener("click", toggleAutoPlay);
+
+// Switching the mode stops auto-play and updates the buttons
+document.getElementById("step-mode").addEventListener("change", function () {
+    stopAutoPlay();
+    updateControlButtons();
+});
 
 document.getElementById("reset-btn").addEventListener("click", resetSimulation);
 

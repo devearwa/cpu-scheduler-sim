@@ -166,4 +166,7 @@ function displayCurrentStep(step) {
 
     // Update the Gantt chart to match the current time
     updateGantt(currentTime);
+
+    // Update which buttons are enabled
+    updateControlButtons();
 }

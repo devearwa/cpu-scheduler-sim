@@ -49,6 +49,17 @@ function renderProcessInputs() {
     const head = document.getElementById("processes-head");
     const isPriority = getSelectedAlgorithm() === "Priority";
 
+    // Keep the values the user already typed
+    const oldValues = [];
+    body.querySelectorAll("tr").forEach((row) => {
+        oldValues.push({
+            pid: row.querySelector(".proc-pid").value,
+            at: row.querySelector(".proc-at").value,
+            bt: row.querySelector(".proc-bt").value,
+            priority: row.querySelector(".proc-priority")?.value
+        });
+    });
+
     body.innerHTML = "";
 
     // Priority convention
@@ -67,14 +78,24 @@ function renderProcessInputs() {
 
     if (!Number.isInteger(count) || count <= 0) return;
 
+    // Sample values for the first rows: [AT, BT, Priority]
+    const sample = [[0, 5, 3], [1, 3, 1], [2, 2, 2], [3, 4, 2]];
+
     for (let i = 0; i < count; i++) {
         const row = document.createElement("tr");
 
+        // Use old values if they exist, otherwise the sample, otherwise defaults
+        const old = oldValues[i];
+        const pid = old ? old.pid : `P${i + 1}`;
+        const at = old ? old.at : (sample[i] ? sample[i][0] : 0);
+        const bt = old ? old.bt : (sample[i] ? sample[i][1] : 1);
+        const priority = (old && old.priority !== undefined) ? old.priority : (sample[i] ? sample[i][2] : 1);
+
         row.innerHTML = `
-            <td><input class="proc-pid" value="P${i + 1}"></td>
-            <td><input type="number" class="proc-at" min="0" value="0"></td>
-            <td><input type="number" class="proc-bt" min="1" value="1"></td>
-            ${isPriority ? '<td><input type="number" class="proc-priority" value="1"></td>' : ""}
+            <td><input class="proc-pid" value="${pid}"></td>
+            <td><input type="number" class="proc-at" min="0" value="${at}"></td>
+            <td><input type="number" class="proc-bt" min="1" value="${bt}"></td>
+            ${isPriority ? '<td><input type="number" class="proc-priority" value="' + priority + '"></td>' : ""}
         `;
 
         body.appendChild(row);
