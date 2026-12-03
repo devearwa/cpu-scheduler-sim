@@ -33,7 +33,7 @@ function createControlButtons() {
             <button type="button" id="auto-btn" disabled>Auto Play</button>
             <button type="button" id="reset-btn" disabled>Reset</button>
 
-            <span id="step-info">Fill the table above, then press Run Simulation.</span>
+            <span id="step-info"></span>
 
         </div>
 
