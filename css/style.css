@@ -24,18 +24,17 @@ h1, h2 {
     font-family: 'Courier New', Courier, monospace;
 }
 
-/* Header */
+/* Header: same background as the page, centered bold title */
 .site-header {
-    background: var(--accent);
-    color: #ffffff;
     text-align: center;
-    padding: 28px 16px;
-    border-bottom: 5px solid var(--accent2);
+    padding: 26px 16px 4px 16px;
 }
 
 .site-header h1 {
-    margin: 0 0 6px 0;
-    font-size: 30px;
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--accent);
 }
 
 /* Centered content */
