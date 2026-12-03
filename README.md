@@ -4,6 +4,7 @@ An interactive web app that simulates two CPU scheduling algorithms
 and visualizes the execution step by step
 
 **Live demo:** 
+https://devearwa.github.io/cpu-scheduler-sim/
 
 ## Algorithms
 - **FCFS** (First-Come, First-Served)
