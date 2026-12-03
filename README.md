@@ -36,6 +36,6 @@ Download the project and open `index.html` in any browser
 - Laila
 - Yusra
 - Mawadah
-- Solaf
+- Soulaf
 
 Course: Operating Systems
